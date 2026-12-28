@@ -12,7 +12,7 @@ let package = Package(
         .binaryTarget(
             name: "PiccoloRTCCore",
             url: "https://github.com/GetStream/piccolo-rtc-swift/releases/download/1.0.0/PiccoloRTCCore.xcframework.zip",
-            checksum: "0000000000000000000000000000000000000000000000000000000000000000"
+            checksum: "82febbf0eb8b13026a6af82b54983fd4836501f92f25041fc0606906c7d19ffa"
         ),
         .target(
             name: "PiccoloTransportBridge",
