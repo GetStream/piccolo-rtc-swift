@@ -13,7 +13,8 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # The organization's IP allow list blocks API writes from standard GitHub runners.
+    runs-on: { group: github-public-amd64 }
     steps:
       - uses: actions/checkout@v7
       # gh uploads to a draft and creates the tag when it publishes, so the tag never
