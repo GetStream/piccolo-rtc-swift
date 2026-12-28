@@ -1,0 +1,42 @@
+name: Release
+
+# The release workflow in GetStream/PiccoloRTC pushes each new version to main. This
+# copies the XCFramework from the release there, checks it against Package.swift, and
+# publishes the version here.
+on:
+  push:
+    branches: [main]
+    paths: [Package.swift]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # gh uploads to a draft and creates the tag when it publishes, so the tag never
+      # exists without its asset.
+      - name: Publish the version in Package.swift
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's#.*/releases/download/([^/]+)/PiccoloRTCCore\.xcframework\.zip".*#\1#p' Package.swift)
+          checksum=$(sed -nE 's#.*checksum: "([0-9a-f]{64})".*#\1#p' Package.swift)
+          test -n "$version"
+          test -n "$checksum"
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "$version is already released"
+            exit 0
+          fi
+          gh release download "$version" --repo GetStream/PiccoloRTC --pattern PiccoloRTCCore.xcframework.zip
+          echo "$checksum  PiccoloRTCCore.xcframework.zip" | shasum -a 256 --check
+          flags=()
+          case "$version" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$version" PiccoloRTCCore.xcframework.zip \
+            --target "$GITHUB_SHA" \
+            --title "$version" \
+            --notes "Built from [PiccoloRTC $version](https://github.com/GetStream/PiccoloRTC/releases/tag/$version)." \
+            "${flags[@]}"
