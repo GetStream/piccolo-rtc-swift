@@ -11,8 +11,8 @@ let package = Package(
         // The release workflow in GetStream/PiccoloRTC rewrites the version and checksum.
         .binaryTarget(
             name: "PiccoloRTCCore",
-            url: "https://github.com/GetStream/piccolo-rtc-swift/releases/download/2.2.1/PiccoloRTCCore.xcframework.zip",
-            checksum: "79308fe35681682fd0ff4f5aa45eb5c8b81b7740bee4a94bdaf1c99fa6116e51"
+            url: "https://github.com/GetStream/piccolo-rtc-swift/releases/download/2.2.2/PiccoloRTCCore.xcframework.zip",
+            checksum: "8eecd0407ad59728813a494c31e4856fc125d32b26a79840b7dd1c6e687a3387"
         ),
         .target(
             name: "PiccoloTransportBridge",
